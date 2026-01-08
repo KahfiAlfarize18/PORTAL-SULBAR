@@ -1,0 +1,518 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sistem Informasi Manajemen Sulawesi Barat</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" />
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        .logo-favicon {
+            display: none;
+        }
+    </style>
+</head>
+<body>
+    <!-- Popup Welcome -->
+    <div id="welcomePopup" class="popup-overlay">
+        <div class="popup-content">
+            <div class="popup-header">
+                <h2>ᨆᨅᨗᨔᨘᨆᨚ ᨉᨈᨙ</h2>
+                <span class="close-popup">&times;</span>
+            </div>
+            <div class="popup-body">
+                <p>Selamat Datang di Sistem Informasi Manajemen Sulawesi Barat</p>
+                <p>Malloso' sipakatau, sipakainge', sipakalebbi</p>
+            </div>
+        </div>
+    </div>
+
+    <!-- Header -->
+    <header>
+        <div class="container header-container">
+            <div class="logo-section">
+                <div class="logo">
+                    <img src="https://tse4.mm.bing.net/th/id/OIP.xl14nzspnLd-zMoNBj20GQHaHa?pid=ImgDet&w=200&h=200&c=7&dpr=1.3" 
+                         alt="Logo Sulawesi Barat" class="logo-img">
+                </div>
+                <div class="logo-text">
+                    <h1>SISTEM INFORMASI MANAJEMEN</h1>
+                    <h2>SULAWESI BARAT</h2>
+                </div>
+            </div>
+            
+            <nav class="navbar">
+                <ul class="nav-menu">
+                    <li><a href="#beranda" class="nav-link active"><i class="fas fa-home"></i> Beranda</a></li>
+                    <li><a href="#peta" class="nav-link"><i class="fas fa-map"></i> Peta Interaktif</a></li>
+                    <li><a href="#profil" class="nav-link"><i class="fas fa-landmark"></i> Profil Pemerintahan</a></li>
+                    <li><a href="#potensi" class="nav-link"><i class="fas fa-chart-line"></i> Potensi Daerah</a></li>
+                    <li><a href="#wisata" class="nav-link"><i class="fas fa-umbrella-beach"></i> Wisata</a></li>
+                </ul>
+                <div class="hamburger">
+                    <span class="bar"></span>
+                    <span class="bar"></span>
+                    <span class="bar"></span>
+                </div>
+            </nav>
+        </div>
+    </header>
+
+    <!-- Main Content -->
+    <main>
+        <!-- Section Beranda -->
+        <section id="beranda" class="section active">
+            <div class="container">
+                <div class="section-header">
+                    <h2><i class="fas fa-home"></i> Beranda</h2>
+                    <div class="underline"></div>
+                </div>
+                
+                <!-- Sambutan -->
+                <div class="sambutan">
+                    <h3>ᨆᨅᨗᨔᨘᨆᨚ ᨉᨈᨙ</h3>
+                    <p>(Selamat Datang di Sulawesi Barat)</p>
+                    <div class="sambutan-content">
+                        <div class="sambutan-text">
+                            <p>"Malloso' sipakatau, sipakainge', sipakalebbi" - Salam kebersamaan dalam semangat saling menghargai, mengingatkan, dan memuliakan.</p>
+                            <p>Provinsi Sulawesi Barat adalah salah satu provinsi di Indonesia yang terletak di pulau Sulawesi. Ibu kotanya adalah Mamuju. Provinsi ini dibentuk pada tanggal 5 Oktober 2004 berdasarkan Undang-Undang Nomor 26 Tahun 2004.</p>
+                            <p>Wilayah Sulawesi Barat memiliki keindahan alam yang mempesona, kekayaan budaya yang beragam, serta potensi ekonomi yang menjanjikan. Website ini menyajikan informasi lengkap mengenai pemerintahan, potensi daerah, dan destinasi wisata di Sulawesi Barat.</p>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Carousel Wisata -->
+                <div class="carousel-section">
+                    <h3>Destinasi Wisata Sulawesi Barat</h3>
+                    <div class="carousel-container">
+                        <div class="carousel">
+                            <div class="carousel-slide active">
+                                <img src="https://media-cdn.tripadvisor.com/media/photo-s/0e/47/f5/8a/plage.jpg" alt="Pantai Manakarra">
+                                <div class="carousel-caption">
+                                    <h4>Pantai Manakarra</h4>
+                                    <p>Pantai indah dengan pasir putih di Mamuju</p>
+                                </div>
+                            </div>
+                            <div class="carousel-slide">
+                                <img src="https://radarsulbar.fajar.co.id/wp-content/uploads/2022/08/image_750x_5b59687bbc653.jpg" alt="Gunung Gandang Dewata">
+                                <div class="carousel-caption">
+                                    <h4>Gunung Gandang Dewata</h4>
+                                    <p>Pegunungan dengan pemandangan spektakuler</p>
+                                </div>
+                            </div>
+                            <div class="carousel-slide">
+                                <img src="https://tse2.mm.bing.net/th/id/OIP.8vwB-pHoqN2HTdfQZPNt1QHaE8?pid=ImgDet&w=800&h=533&rs=1" alt="Air Terjun Saluasa">
+                                <div class="carousel-caption">
+                                    <h4>Air Terjun Saluasa</h4>
+                                    <p>Air terjun dengan ketinggian 50 meter</p>
+                                </div>
+                            </div>
+                            <div class="carousel-slide">
+                                <img src="https://tse2.mm.bing.net/th/id/OIP.4-j3VVPYzVsEd9mLcTDvaAHaE9?pid=ImgDet&w=800&h=535&rs=1" alt="Perkampungan Adat Mamasa">
+                                <div class="carousel-caption">
+                                    <h4>Perkampungan Adat Mamasa</h4>
+                                    <p>Budaya dan tradisi masyarakat Toraja Barat</p>
+                                </div>
+                            </div>
+                        </div>
+                        <button class="carousel-btn prev-btn">
+                            <i class="fas fa-chevron-left"></i>
+                        </button>
+                        <button class="carousel-btn next-btn">
+                            <i class="fas fa-chevron-right"></i>
+                        </button>
+                        <div class="carousel-indicators">
+                            <span class="indicator active" data-slide="0"></span>
+                            <span class="indicator" data-slide="1"></span>
+                            <span class="indicator" data-slide="2"></span>
+                            <span class="indicator" data-slide="3"></span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Section Peta Interaktif -->
+        <section id="peta" class="section">
+            <div class="container">
+                <div class="section-header">
+                    <h2><i class="fas fa-map"></i> Peta Interaktif</h2>
+                    <div class="underline"></div>
+                </div>
+                
+                <div class="peta-container">
+                    <div class="peta-svg">
+                        <svg viewBox="0 0 800 600" xmlns="http://www.w3.org/2000/svg">
+                            <!-- SVG Peta Sulawesi Barat -->
+                            <g class="map-regions">
+                                <!-- Mamuju -->
+                                <path id="mamuju" class="region" d="M200,200 L250,210 L280,230 L270,270 L220,260 L200,240 Z" 
+                                      fill="#1a5f7a" stroke="#fff" stroke-width="2"/>
+                                <text x="230" y="240" font-size="14" fill="white" text-anchor="middle">Mamuju</text>
+                                
+                                <!-- Majene -->
+                                <path id="majene" class="region" d="M150,180 L200,190 L230,210 L220,250 L170,240 L150,220 Z" 
+                                      fill="#159895" stroke="#fff" stroke-width="2"/>
+                                <text x="180" y="220" font-size="14" fill="white" text-anchor="middle">Majene</text>
+                                
+                                <!-- Polewali Mandar -->
+                                <path id="polewali" class="region" d="M100,150 L150,160 L180,180 L170,220 L120,210 L100,190 Z" 
+                                      fill="#57c5b6" stroke="#fff" stroke-width="2"/>
+                                <text x="130" y="190" font-size="14" fill="white" text-anchor="middle">Polewali</text>
+                                
+                                <!-- Mamasa -->
+                                <path id="mamasa" class="region" d="M300,250 L350,260 L380,280 L370,320 L320,310 L300,290 Z" 
+                                      fill="#1a5f7a" stroke="#fff" stroke-width="2"/>
+                                <text x="330" y="290" font-size="14" fill="white" text-anchor="middle">Mamasa</text>
+                                
+                                <!-- Pasangkayu -->
+                                <path id="pasangkayu" class="region" d="M400,100 L450,110 L480,130 L470,170 L420,160 L400,140 Z" 
+                                      fill="#159895" stroke="#fff" stroke-width="2"/>
+                                <text x="430" y="140" font-size="14" fill="white" text-anchor="middle">Pasangkayu</text>
+                                
+                                <!-- Mamuju Tengah -->
+                                <path id="mamuju-tengah" class="region" d="M250,300 L300,310 L330,330 L320,370 L270,360 L250,340 Z" 
+                                      fill="#57c5b6" stroke="#fff" stroke-width="2"/>
+                                <text x="280" y="340" font-size="14" fill="white" text-anchor="middle">Mamuju Tengah</text>
+                            </g>
+                        </svg>
+                    </div>
+                    <div class="peta-info">
+                        <h3>Informasi Wilayah</h3>
+                        <div class="info-content">
+                            <div class="info-item" data-region="mamuju">
+                                <h4>Mamuju</h4>
+                                <p>Ibu kota provinsi dengan potensi perikanan dan perkebunan</p>
+                                <button class="btn-info" data-region="mamuju">Lihat Detail</button>
+                            </div>
+                            <div class="info-item" data-region="majene">
+                                <h4>Majene</h4>
+                                <p>Daerah dengan sejarah kerajaan dan potensi pertanian</p>
+                                <button class="btn-info" data-region="majene">Lihat Detail</button>
+                            </div>
+                            <div class="info-item" data-region="polewali">
+                                <h4>Polewali Mandar</h4>
+                                <p>Pusat industri dan kerajinan tradisional</p>
+                                <button class="btn-info" data-region="polewali">Lihat Detail</button>
+                            </div>
+                            <div class="info-item" data-region="mamasa">
+                                <h4>Mamasa</h4>
+                                <p>Daerah pegunungan dengan wisata alam dan budaya</p>
+                                <button class="btn-info" data-region="mamasa">Lihat Detail</button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Section Profil Pemerintahan -->
+        <section id="profil" class="section">
+            <div class="container">
+                <div class="section-header">
+                    <h2><i class="fas fa-landmark"></i> Profil Pemerintahan</h2>
+                    <div class="underline"></div>
+                </div>
+                
+                <div class="profil-content">
+                    <div class="profil-struktur">
+                        <h3>Struktur Pemerintahan</h3>
+                        <div class="struktur-grid">
+                            <div class="struktur-item">
+                                <div class="struktur-image">
+                                    <img src="https://asset-2.tstatic.net/newsmaker/foto/bank/images/Program-100-hari-kerja-Gubernur-Sulbar-Suhardi-Duka.jpg" 
+                                         alt="Gubernur Sulawesi Barat">
+                                </div>
+                                <div class="struktur-info">
+                                    <h4>Gubernur</h4>
+                                    <p class="nama">Dr. H. Suhardi Duka, M.M.</p>
+                                    <p>Gubernur Sulawesi Barat Periode 2023-2028</p>
+                                </div>
+                            </div>
+                            <div class="struktur-item">
+                                <div class="struktur-image">
+                                    <img src="https://wartaberita.web.id/po-content/uploads/profil_salim_s_mengga,_wakil_gubernur_sulawesi_barat,_purnawirawan_tni_berpangkat_majyen.jpg" 
+                                         alt="Wakil Gubernur Sulawesi Barat">
+                                </div>
+                                <div class="struktur-info">
+                                    <h4>Wakil Gubernur</h4>
+                                    <p class="nama">Mayjen TNI (Purn) Salim S. Mengga</p>
+                                    <p>Wakil Gubernur Sulawesi Barat Periode 2023-2028</p>
+                                </div>
+                            </div>
+                            <div class="struktur-item">
+                                <div class="struktur-icon">
+                                    <i class="fas fa-users"></i>
+                                </div>
+                                <div class="struktur-info">
+                                    <h4>DPRD</h4>
+                                    <p class="nama">45 Anggota Dewan</p>
+                                    <p>Dewan Perwakilan Rakyat Daerah Provinsi Sulawesi Barat</p>
+                                </div>
+                            </div>
+                            <div class="struktur-item">
+                                <div class="struktur-icon">
+                                    <i class="fas fa-building"></i>
+                                </div>
+                                <div class="struktur-info">
+                                    <h4>6 Kabupaten</h4>
+                                    <p>Mamuju, Majene, Polewali Mandar, Mamasa, Pasangkayu, Mamuju Tengah</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="berita-section">
+                        <h3>Berita Terkini</h3>
+                        <div class="berita-grid">
+                            <div class="berita-item">
+                                <img src="https://images.unsplash.com/photo-1588681664899-f142ff2dc9b1?ixlib=rb-1.2.1&auto=format&fit=crop&w=600&q=80" alt="Pengembangan Ekonomi">
+                                <div class="berita-content">
+                                    <h4>Pengembangan Ekonomi Daerah</h4>
+                                    <p>Pemerintah Sulbar fokus pada pengembangan sektor pertanian dan pariwisata...</p>
+                                    <a href="#" class="berita-link">Baca Selengkapnya</a>
+                                </div>
+                            </div>
+                            <div class="berita-item">
+                                <img src="https://images.unsplash.com/photo-1516321318423-f06f85e504b3?ixlib=rb-1.2.1&auto=format&fit=crop&w=600&q=80" alt="Peningkatan Infrastruktur">
+                                <div class="berita-content">
+                                    <h4>Peningkatan Infrastruktur</h4>
+                                    <p>Pembangunan jalan strategis untuk aksesibilitas daerah terpencil...</p>
+                                    <a href="#" class="berita-link">Baca Selengkapnya</a>
+                                </div>
+                            </div>
+                            <div class="berita-item">
+                                <img src="https://images.unsplash.com/photo-1523580494863-6f3031224c94?ixlib=rb-1.2.1&auto=format&fit=crop&w=600&q=80" alt="Festival Budaya">
+                                <div class="berita-content">
+                                    <h4>Festival Budaya Mandar</h4>
+                                    <p>Penyelenggaraan festival budaya tahunan untuk melestarikan tradisi...</p>
+                                    <a href="#" class="berita-link">Baca Selengkapnya</a>
+                                </div>
+                            </div>
+                        </div>
+                        <a href="berita.html" class="btn-view-all">
+                            <i class="fas fa-newspaper"></i> Lihat Semua Berita
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Section Potensi Daerah -->
+        <section id="potensi" class="section">
+            <div class="container">
+                <div class="section-header">
+                    <h2><i class="fas fa-chart-line"></i> Potensi Daerah</h2>
+                    <div class="underline"></div>
+                </div>
+                
+                <div class="potensi-content">
+                    <div class="potensi-grid">
+                        <div class="potensi-card">
+                            <div class="potensi-card-image">
+                                <img src="https://strapi.jala.tech/uploads/exploring_the_potential_of_sulawesi_as_the_heart_of_shrimp_industry_b5dcb6eb28.jpg" alt="Perikanan">
+                            </div>
+                            <div class="potensi-card-content">
+                                <h3><i class="fas fa-fish"></i> Perikanan</h3>
+                                <p>Sulawesi Barat memiliki potensi perikanan yang besar dengan garis pantai sepanjang 677 km</p>
+                                <ul>
+                                    <li>Produksi ikan tangkap: 150.000 ton/tahun</li>
+                                    <li>Budidaya rumput laut</li>
+                                    <li>Pengembangan industri pengolahan ikan</li>
+                                </ul>
+                            </div>
+                        </div>
+                        
+                        <div class="potensi-card">
+                            <div class="potensi-card-image">
+                                <img src="https://asset.kompas.com/crops/dK3F751Qb2WuhTO-vtvQNPKVrAY=/128x0:973x563/1200x800/data/photo/2022/01/24/61ee5eaaa66be.jpg" alt="Perkebunan">
+                            </div>
+                            <div class="potensi-card-content">
+                                <h3><i class="fas fa-seedling"></i> Perkebunan</h3>
+                                <p>Komoditas unggulan: kakao, kelapa, cengkeh, kopi, dan jambu mete</p>
+                                <ul>
+                                    <li>Kakao: 120.000 hektar</li>
+                                    <li>Kelapa: 80.000 hektar</li>
+                                    <li>Kopi arabika khas Mamasa</li>
+                                </ul>
+                            </div>
+                        </div>
+                        
+                        <div class="potensi-card">
+                            <div class="potensi-card-image">
+                                <img src="https://ilmutambang.com/wp-content/uploads/2021/04/Apa-saja-si-Klasifikasi-Cadangan-Mineral-Tambang.jpg" alt="Pertambangan">
+                            </div>
+                            <div class="potensi-card-content">
+                                <h3><i class="fas fa-mountain"></i> Pertambangan</h3>
+                                <p>Potensi sumber daya mineral yang melimpah</p>
+                                <ul>
+                                    <li>Emas dan perak</li>
+                                    <li>Batu bara</li>
+                                    <li>Nikel</li>
+                                    <li>Marmer dan granit</li>
+                                </ul>
+                            </div>
+                        </div>
+                        
+                        <div class="potensi-card">
+                            <div class="potensi-card-image">
+                                <img src="https://tse2.mm.bing.net/th/id/OIP.GM99mMr7QzKUdCJUk9IQ_QHaDn?pid=ImgDet&w=1200&h=600&rs=1" alt="Pariwisata">
+                            </div>
+                            <div class="potensi-card-content">
+                                <h3><i class="fas fa-umbrella-beach"></i> Pariwisata</h3>
+                                <p>Keindahan alam dan budaya yang mempesona</p>
+                                <ul>
+                                    <li>Wisata bahari dan pantai</li>
+                                    <li>Wisata pegunungan</li>
+                                    <li>Wisata budaya dan sejarah</li>
+                                    <li>Geopark nasional</li>
+                                </ul>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="statistik">
+                        <h3>Statistik Daerah</h3>
+                        <div class="stat-grid">
+                            <div class="stat-item">
+                                <h4>Luas Wilayah</h4>
+                                <p>16.787 km²</p>
+                            </div>
+                            <div class="stat-item">
+                                <h4>Jumlah Penduduk</h4>
+                                <p>1.5 juta jiwa</p>
+                            </div>
+                            <div class="stat-item">
+                                <h4>Pertumbuhan Ekonomi</h4>
+                                <p>6.5% (2023)</p>
+                            </div>
+                            <div class="stat-item">
+                                <h4>IPM</h4>
+                                <p>68.5 (2023)</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Section Wisata -->
+        <section id="wisata" class="section">
+            <div class="container">
+                <div class="section-header">
+                    <h2><i class="fas fa-umbrella-beach"></i> Wisata</h2>
+                    <div class="underline"></div>
+                </div>
+                
+                <div class="wisata-content">
+                    <div class="wisata-grid">
+                        <div class="wisata-card">
+                            <img src="https://media-cdn.tripadvisor.com/media/photo-s/0e/47/f5/8a/plage.jpg" alt="Pantai">
+                            <div class="wisata-info">
+                                <h4>Wisata Pantai</h4>
+                                <p>Pantai Manakarra, Pantai Tammajarra, Pantai Dato</p>
+                                <a href="#" class="wisata-link">Jelajahi <i class="fas fa-arrow-right"></i></a>
+                            </div>
+                        </div>
+                        <div class="wisata-card">
+                            <img src="https://radarsulbar.fajar.co.id/wp-content/uploads/2022/08/image_750x_5b59687bbc653.jpg" alt="Pegunungan">
+                            <div class="wisata-info">
+                                <h4>Wisata Pegunungan</h4>
+                                <p>Gunung Gandang Dewata, Lembah Mamasa</p>
+                                <a href="#" class="wisata-link">Jelajahi <i class="fas fa-arrow-right"></i></a>
+                            </div>
+                        </div>
+                        <div class="wisata-card">
+                            <img src="https://tse2.mm.bing.net/th/id/OIP.4-j3VVPYzVsEd9mLcTDvaAHaE9?pid=ImgDet&w=800&h=535&rs=1" alt="Budaya">
+                            <div class="wisata-info">
+                                <h4>Wisata Budaya</h4>
+                                <p>Perkampungan Adat, Rumah Tradisional, Festival</p>
+                                <a href="#" class="wisata-link">Jelajahi <i class="fas fa-arrow-right"></i></a>
+                            </div>
+                        </div>
+                        <div class="wisata-card">
+                            <img src="https://tse2.mm.bing.net/th/id/OIP.8vwB-pHoqN2HTdfQZPNt1QHaE8?pid=ImgDet&w=800&h=533&rs=1" alt="Air Terjun">
+                            <div class="wisata-info">
+                                <h4>Wisata Alam</h4>
+                                <p>Air Terjun, Sungai, Taman Nasional</p>
+                                <a href="#" class="wisata-link">Jelajahi <i class="fas fa-arrow-right"></i></a>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="wisata-info-detail">
+                        <h3>Informasi Wisata</h3>
+                        <div class="info-detail-content">
+                            <div class="detail-item">
+                                <h4><i class="fas fa-calendar-alt"></i> Waktu Terbaik Berkunjung</h4>
+                                <p>April - Oktober (musim kemarau)</p>
+                            </div>
+                            <div class="detail-item">
+                                <h4><i class="fas fa-plane"></i> Akses Transportasi</h4>
+                                <p>Bandara Tampa Padang, Pelabuhan Mamuju, Jalan Trans Sulawesi</p>
+                            </div>
+                            <div class="detail-item">
+                                <h4><i class="fas fa-hotel"></i> Akomodasi</h4>
+                                <p>Hotel, homestay, dan resort tersedia di berbagai lokasi wisata</p>
+                            </div>
+                            <div class="detail-item">
+                                <h4><i class="fas fa-utensils"></i> Kuliner Khas</h4>
+                                <p>Jepa, songkolo, ikan bakar, dan berbagai makanan laut</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- Footer -->
+    <footer>
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-logo">
+                    <img src="https://tse4.mm.bing.net/th/id/OIP.xl14nzspnLd-zMoNBj20GQHaHa?pid=ImgDet&w=200&h=200&c=7&dpr=1.3" 
+                         alt="Logo Sulawesi Barat" class="footer-logo-img">
+                    <div class="footer-text">
+                        <h3>Pemerintah Provinsi Sulawesi Barat</h3>
+                        <p>Jl. Abd. Malik Pattana Endeng No. 14, Mamuju</p>
+                    </div>
+                </div>
+                
+                <div class="footer-links">
+                    <h4>Tautan Cepat</h4>
+                    <ul>
+                        <li><a href="#beranda">Beranda</a></li>
+                        <li><a href="#peta">Peta Interaktif</a></li>
+                        <li><a href="#profil">Profil Pemerintahan</a></li>
+                        <li><a href="#potensi">Potensi Daerah</a></li>
+                        <li><a href="#wisata">Wisata</a></li>
+                    </ul>
+                </div>
+                
+                <div class="footer-contact">
+                    <h4>Kontak</h4>
+                    <ul>
+                        <li><i class="fas fa-phone"></i> (0426) 2321234</li>
+                        <li><i class="fas fa-envelope"></i> info@sulbarprov.go.id</li>
+                        <li><i class="fas fa-globe"></i> www.sulbarprov.go.id</li>
+                    </ul>
+                    <div class="social-media">
+                        <a href="#"><i class="fab fa-facebook"></i></a>
+                        <a href="#"><i class="fab fa-twitter"></i></a>
+                        <a href="#"><i class="fab fa-instagram"></i></a>
+                        <a href="#"><i class="fab fa-youtube"></i></a>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="footer-bottom">
+                <p>&copy; 2024 Sistem Informasi Manajemen Sulawesi Barat. Hak Cipta Dilindungi.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script src="script.js"></script>
+</body>
+</html>
